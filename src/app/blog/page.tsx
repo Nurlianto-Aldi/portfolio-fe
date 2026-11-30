@@ -1,0 +1,91 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { formatShortDate, getPublicPosts } from '@/lib/api';
+
+export const metadata: Metadata = {
+  title: 'Blog & Devlog',
+  description: 'Catatan pengembangan proyek, eksperimen arsitektur, dan devlog teknis Nurlianto Aldi (eNACode).',
+};
+
+async function BlogList() {
+  const posts = await getPublicPosts('blog');
+
+  return (
+    <div className="space-y-6 w-full max-w-4xl mx-auto">
+      <div
+        className="flex items-end justify-between border-b pb-4"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-widest" style={{ color: 'var(--accent-orange)' }}>
+            SECTOR 03 // FIELD LOGS
+          </p>
+          <h1 className="text-2xl font-bold tracking-tight mt-1">Blog &amp; Project Devlog</h1>
+        </div>
+        <span className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
+          {posts.length} LOGS
+        </span>
+      </div>
+
+      {posts.length === 0 ? (
+        <div className="orbital-card p-8 text-center space-y-2">
+          <p className="font-mono text-xs" style={{ color: 'var(--accent-orange)' }}>
+            NO FIELD LOGS PUBLISHED YET
+          </p>
+          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+            Tulis dan publikasikan Blog Post melalui Admin Dashboard CMS untuk menampilkannya di sini.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {posts.map((post, index) => (
+            <Link
+              key={post.id}
+              href={`/blog/${post.slug}`}
+              className="orbital-card p-6 block space-y-2.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                <span style={{ color: 'var(--accent-orange)' }}>
+                  LOG-{String(posts.length - index).padStart(2, '0')} // {formatShortDate(post.published_at ?? post.created_at)} // {post.reading_time_minutes} MIN
+                </span>
+                {post.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded orbital-subcard"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <h2 className="text-lg font-bold tracking-tight">{post.title}</h2>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                {post.excerpt}
+              </p>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function BlogPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="orbital-card p-8 max-w-4xl mx-auto w-full font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
+          LOADING FIELD LOGS...
+        </div>
+      }
+    >
+      <BlogList />
+    </Suspense>
+  );
+}
