@@ -3,13 +3,6 @@ import { Suspense } from 'react';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
 import { getPublicProfile } from '@/lib/api';
 
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'NA';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
-}
-
 async function AboutContent() {
   const profile = await getPublicProfile();
 
@@ -27,7 +20,8 @@ async function AboutContent() {
     );
   }
 
-  const initials = getInitials(profile.full_name);
+  const avatarSrc =
+    profile.avatar_url?.trim() || '/images/T028KRX62-U0BJBSGA6VB-fd79d2d4d63c-512.jpg';
 
   return (
     <div className="flex flex-col items-center justify-center gap-6 w-full my-auto">
@@ -45,21 +39,12 @@ async function AboutContent() {
           </div>
 
           <div className="flex flex-col gap-4 items-center my-6">
-            {profile.avatar_url ? (
-              <img
-                src={profile.avatar_url}
-                alt={profile.full_name}
-                className="w-[155px] h-[155px] rounded-full object-cover border-2"
-                style={{ borderColor: 'var(--accent-orange)' }}
-              />
-            ) : (
-              <div
-                className="w-[155px] h-[155px] rounded-full border-2 flex items-center justify-center font-mono text-3xl font-bold orbital-subcard"
-                style={{ borderColor: 'var(--accent-orange)', color: 'var(--accent-orange)' }}
-              >
-                {initials}
-              </div>
-            )}
+            <img
+              src={avatarSrc}
+              alt={profile.full_name}
+              className="w-[155px] h-[155px] rounded-full object-cover border-2"
+              style={{ borderColor: 'var(--accent-orange)' }}
+            />
 
             <div className="text-center">
               <p className="font-bold text-sm uppercase tracking-wider mb-1.5">

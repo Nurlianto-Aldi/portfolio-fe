@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   },
   description:
     'Backend & Systems Engineer — Portfolio, Project Case Studies, Devlog Blog, and Technical Articles.',
+  icons: {
+    icon: '/images/Logo-3.png',
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

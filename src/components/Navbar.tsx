@@ -74,13 +74,14 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="font-mono text-sm font-bold px-2.5 py-1 rounded-md orbital-subcard flex items-center gap-2"
+              className="flex items-center shrink-0 hover:opacity-90 transition-opacity"
+              aria-label="eNACode Home"
             >
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ backgroundColor: 'var(--accent-orange)' }}
+              <img
+                src="/images/Logo-3.png"
+                alt="eNACode"
+                className="h-9 sm:h-10 w-auto object-contain"
               />
-              <span>eNACode</span>
             </Link>
             <span
               className="hidden lg:inline font-mono text-[10px] tracking-widest uppercase"
