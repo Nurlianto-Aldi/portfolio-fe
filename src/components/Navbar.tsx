@@ -74,13 +74,13 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="flex items-center shrink-0 hover:opacity-90 transition-opacity"
+              className="flex items-center shrink-0 h-8 sm:h-10 overflow-hidden hover:opacity-90 transition-opacity"
               aria-label="eNACode Home"
             >
               <img
                 src="/images/Logo-3.png"
                 alt="eNACode"
-                className="h-9 sm:h-10 w-auto object-contain"
+                className="h-[60px] sm:h-[76px] w-auto max-w-none -mx-4 sm:-mx-5"
               />
             </Link>
             <span
