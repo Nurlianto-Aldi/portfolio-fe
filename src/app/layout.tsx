@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description:
     'Backend & Systems Engineer — Portfolio, Project Case Studies, Devlog Blog, and Technical Articles.',
   icons: {
-    icon: '/images/Logo-4.png',
+    icon: '/images/Logo-5.png',
   },
 };
 

@@ -78,7 +78,7 @@ export function Navbar() {
               aria-label="eNACode Home"
             >
               <img
-                src="/images/Logo-4.png"
+                src="/images/Logo-5.png"
                 alt="eNACode"
                 className="h-7 sm:h-8 w-auto object-contain"
               />
