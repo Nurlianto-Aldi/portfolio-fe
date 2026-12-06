@@ -215,28 +215,31 @@ async function AboutContent() {
             </div>
           )}
 
-          <div className="flex flex-wrap gap-3 pt-1 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs">
             <Link
               href="/projects"
-              className="px-4 py-2.5 rounded-md font-semibold hover:opacity-90"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold transition-opacity duration-200 hover:opacity-90"
               style={{
                 backgroundColor: 'var(--accent-orange-btn)',
                 color: 'var(--accent-contrast)',
               }}
             >
-              Access Projects -&gt;
+              <span>View Projects</span>
+              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </Link>
             {profile.is_available && profile.email && (
               <a
                 href={`mailto:${profile.email}?subject=${encodeURIComponent(`Hiring / Project Inquiry — ${profile.full_name}`)}`}
-                className="px-4 py-2.5 rounded-md font-semibold border transition-opacity hover:opacity-85"
-                style={{
-                  borderColor: 'var(--accent-orange)',
-                  color: 'var(--accent-orange)',
-                  backgroundColor: 'var(--accent-orange-soft)',
-                }}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium orbital-subcard transition-colors duration-200 hover:border-[var(--accent-orange)] hover:text-[var(--accent-orange)]"
               >
-                Hire Me
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Hire Me</span>
               </a>
             )}
             {profile.resume_url?.trim() && (
@@ -244,10 +247,15 @@ async function AboutContent() {
                 href={profile.resume_url.trim()}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 rounded-md orbital-subcard hover:opacity-85 inline-flex items-center gap-1.5"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium orbital-subcard transition-colors duration-200 hover:border-[var(--accent-orange)] hover:text-[var(--accent-orange)]"
               >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
                 <span>Resume / CV</span>
-                <span aria-hidden="true">-&gt;</span>
               </a>
             )}
           </div>
