@@ -83,12 +83,6 @@ export function Navbar() {
                 className="h-7 sm:h-8 w-auto object-contain"
               />
             </Link>
-            <span
-              className="hidden lg:inline font-mono text-[10px] tracking-widest uppercase"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              SYS.01 // ONLINE
-            </span>
           </div>
 
           <nav className="flex items-center gap-1 sm:gap-3 text-xs sm:text-sm font-mono overflow-x-auto">
