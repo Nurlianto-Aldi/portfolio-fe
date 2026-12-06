@@ -91,5 +91,29 @@
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   box-shadow: var(--subcard-shadow);
-  transition: border-color 150ms ease, background-color 220ms ease;
+  transition: border-color 150ms ease, background-color 220ms ease, transform 200ms ease;
+}
+
+.logo-invert-dark {
+  filter: invert(1);
+}
+
+[data-theme="light"] .logo-invert-dark {
+  filter: none;
+}
+
+.theme-dark-only {
+  display: block;
+}
+
+.theme-light-only {
+  display: none;
+}
+
+[data-theme="light"] .theme-dark-only {
+  display: none;
+}
+
+[data-theme="light"] .theme-light-only {
+  display: block;
 }
