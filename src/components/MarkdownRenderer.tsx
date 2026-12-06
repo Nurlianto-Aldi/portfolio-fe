@@ -114,6 +114,32 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
               {children}
             </td>
           ),
+          img: ({ src, alt }) => {
+            const caption = alt?.trim();
+            return (
+              <span
+                className="my-5 block w-full sm:w-3/5 max-w-lg mx-auto rounded-xl border p-2.5"
+                style={{ borderColor: 'var(--accent-orange)' }}
+              >
+                <span className="block w-full aspect-video rounded-lg overflow-hidden flex items-center justify-center">
+                  <img
+                    src={src}
+                    alt={caption ?? ''}
+                    loading="lazy"
+                    className="w-full h-full object-contain"
+                  />
+                </span>
+                {caption && (
+                  <span
+                    className="block text-center font-mono text-[11px] leading-snug mt-2 px-1"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {caption}
+                  </span>
+                )}
+              </span>
+            );
+          },
         }}
       >
         {content}

@@ -43,31 +43,52 @@ async function ArticlesList() {
             <Link
               key={post.id}
               href={`/articles/${post.slug}`}
-              className="orbital-card p-6 block space-y-2.5"
+              className="orbital-card p-6 block"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                <span style={{ color: 'var(--accent-orange)' }}>
-                  ART-{String(posts.length - index).padStart(2, '0')} // {formatShortDate(post.published_at ?? post.created_at)} // {post.reading_time_minutes} MIN
-                </span>
-                {post.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {post.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-0.5 rounded orbital-subcard"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
-                        #{tag}
-                      </span>
-                    ))}
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-5">
+                <div className="space-y-2.5 min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                    <span style={{ color: 'var(--accent-orange)' }}>
+                      ART-{String(posts.length - index).padStart(2, '0')} // {formatShortDate(post.published_at ?? post.created_at)} // {post.reading_time_minutes} MIN
+                    </span>
+                    {post.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {post.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2 py-0.5 rounded orbital-subcard"
+                            style={{ color: 'var(--text-muted)' }}
+                          >
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <h2 className="text-lg font-bold tracking-tight">{post.title}</h2>
+                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                    {post.excerpt}
+                  </p>
+                </div>
+
+                {post.cover_url && (
+                  <div
+                    className="w-full sm:w-44 md:w-52 aspect-video rounded-lg overflow-hidden border shrink-0 flex items-center justify-center"
+                    style={{
+                      borderColor: 'var(--border-subtle)',
+                      backgroundColor: 'var(--bg-surface-alt)',
+                    }}
+                  >
+                    <img
+                      src={post.cover_url}
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                 )}
               </div>
-
-              <h2 className="text-lg font-bold tracking-tight">{post.title}</h2>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                {post.excerpt}
-              </p>
             </Link>
           ))}
         </div>

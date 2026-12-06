@@ -85,8 +85,15 @@ async function ArticleDetailContent({ paramsPromise }: { paramsPromise: Promise<
       </header>
 
       {post.cover_url && (
-        <div className="rounded-lg overflow-hidden border" style={{ borderColor: 'var(--border-subtle)' }}>
-          <img src={post.cover_url} alt={post.title} className="w-full max-h-[420px] object-cover" />
+        <div
+          className="rounded-xl overflow-hidden border flex items-center justify-center p-2"
+          style={{ borderColor: 'var(--accent-orange)' }}
+        >
+          <img
+            src={post.cover_url}
+            alt={post.title}
+            className="w-full max-h-[260px] object-contain rounded-lg"
+          />
         </div>
       )}
 
